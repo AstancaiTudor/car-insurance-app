@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CarService {
@@ -24,14 +25,23 @@ public class CarService {
         return carRepository.findAll();
     }
 
-    public boolean isInsuranceValid(Long carId, LocalDate date) {
-        Car car = carRepository.findById(carId).orElseThrow( () -> new IllegalArgumentException("Car not found with id " + carId));
+    public boolean existsById(Long carId) {
+        return carRepository.existsById(carId);
+    }
 
+    public Optional<Car> findById(Long carId) {
+        return carRepository.findById(carId);
+    }
+
+    public boolean isInsuranceValid(Long carId, LocalDate date) {
         return policyRepository.existsActiveOnDate(carId, date);
     }
 
-    public boolean existsById(Long carId) {
-        return carRepository.existsById(carId);
+    public Car saveCar(Car car) {
+        carRepository.findByVin(car.getVin()).ifPresent(existing -> {
+            throw new IllegalArgumentException("A car with VIN " + car.getVin() + " already exists.");
+        });
+        return carRepository.save(car);
     }
 
     public InsurancePolicy savePolicy(InsurancePolicy policy) {
@@ -45,5 +55,4 @@ public class CarService {
 
         return policyRepository.save(policy);
     }
-
 }

@@ -8,3 +8,4 @@ INSERT INTO insurancepolicy (id, car_id, provider, start_date, end_date) VALUES 
 INSERT INTO insurancepolicy (id, car_id, provider, start_date, end_date) VALUES (2, 1, 'Groupama', DATE '2025-01-01', NULL);
 INSERT INTO insurancepolicy (id, car_id, provider, start_date, end_date) VALUES (3, 2, 'Allianz', DATE '2025-03-01', DATE '2025-09-30');
 
+ALTER SEQUENCE insurance_seq RESTART WITH 4;

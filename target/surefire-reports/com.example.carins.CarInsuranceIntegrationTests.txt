@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.example.carins.CarInsuranceIntegrationTests
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.477 s -- in com.example.carins.CarInsuranceIntegrationTests

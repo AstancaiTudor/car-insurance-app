@@ -37,11 +37,29 @@ public class InsurancePolicyController {
             return ResponseEntity.badRequest().body("Car not found");
         }
 
-        InsurancePolicy policy = dto.toEntity(carOpt.get());
-        repo.save(policy);
-        return ResponseEntity.ok(policy);
-    }
+        Car car = carOpt.get();
 
+        var existingPolicies = repo.findByCarId(car.getId());
+        for (InsurancePolicy existing : existingPolicies) {
+            boolean overlap = !(
+                    dto.endDate().isBefore(existing.getStartDate()) ||
+                            dto.startDate().isAfter(existing.getEndDate())
+            );
+            if (overlap) {
+                return ResponseEntity.badRequest()
+                        .body("Cannot create overlapping policy for the same car");
+            }
+        }
+
+        InsurancePolicy policy = new InsurancePolicy();
+        policy.setCar(car);
+        policy.setProvider(dto.provider());
+        policy.setStartDate(dto.startDate());
+        policy.setEndDate(dto.endDate());
+
+        InsurancePolicy saved = repo.save(policy);
+        return ResponseEntity.ok(toDto(saved));
+    }
 
     private InsurancePolicyDto toDto(InsurancePolicy p) {
         var car = p.getCar();

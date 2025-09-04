@@ -18,5 +18,8 @@ public interface InsurancePolicyRepository extends JpaRepository<InsurancePolicy
            "and p.endDate >= :date")
     boolean existsActiveOnDate(@Param("carId") Long carId, @Param("date") LocalDate date);
 
+    @Query("SELECT p FROM InsurancePolicy p WHERE p.endDate <= :now")
+    List<InsurancePolicy> findExpiredPolicies(@Param("now") LocalDate now);
+
     List<InsurancePolicy> findByCarId(Long carId);
 }
